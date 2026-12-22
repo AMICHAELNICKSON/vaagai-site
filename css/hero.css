@@ -13,6 +13,6 @@
 .occ { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 14px; color: var(--muted); opacity: 0; animation: fade 1s ease 4.2s forwards; letter-spacing: .08em; }
 .occ span::before { content: "◆"; color: var(--gold); margin-right: 10px; font-size: 10px; }
 @keyframes fade { to { opacity: 1; } }
-.lamp { position: absolute; top: -6px; right: 7%; width: 74px; transform-origin: 50% 0; animation: swing 5.5s ease-in-out infinite; z-index: 3; }
+.lamp { position: absolute; top: -6px; right: 1.5%; width: 74px; transform-origin: 50% 0; animation: swing 5.5s ease-in-out infinite; z-index: 3; }
 @keyframes swing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
-@media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; padding-block: 40px 64px; gap: 40px; } .lamp { width: 54px; right: 5%; } .hero h1 { font-size: clamp(38px, 9.2vw, 92px); } .hero .bookwrap { --bw: clamp(130px, 34vw, 280px); } }
+@media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; padding-block: 40px 64px; gap: 40px; } .lamp { width: 54px; right: 5%; } .hero h1 { font-size: clamp(38px, 9.2vw, 92px); } .hero .doorwrap { --dw: clamp(150px, 46vw, 290px); } }

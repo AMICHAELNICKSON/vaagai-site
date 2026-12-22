@@ -1,0 +1,49 @@
+/* Invitation that opens like a double door.
+   .doorwrap sets the perspective. .dd is the card. .inside holds the pages behind the doors.
+   .door.l and .door.r are the two halves of the cover, hinged on the outer edges. */
+.tilt { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out; }
+.doorwrap { position: relative; perspective: 1800px; --dw: clamp(150px, 23vw, 300px); height: calc(var(--dw) * 1.4143 + 84px); }
+.dd { --split: .4747; --open: 116deg; position: absolute; left: 50%; top: calc(50% - 14px); width: var(--dw); height: calc(var(--dw) * 1.4143); margin: calc(var(--dw) * -.7071) 0 0 calc(var(--dw) * -.5); transform-style: preserve-3d; cursor: pointer; transition: transform 1.8s cubic-bezier(.65, 0, .25, 1); -webkit-tap-highlight-color: transparent; }
+.dd:focus-visible { outline-offset: 10px; }
+.dd.open { transform: translateZ(30px); }
+
+/* Warm light behind the card and a soft shadow under it */
+.dd::before { content: ""; position: absolute; inset: -22% -34%; background: radial-gradient(closest-side, rgba(244, 207, 115, .5), transparent 72%); opacity: 0; transition: opacity 1.6s ease; transform: translateZ(-30px); pointer-events: none; }
+.dd.open::before { opacity: 1; }
+.dd::after { content: ""; position: absolute; inset: 7% 3% -5%; background: #000; filter: blur(32px); opacity: .55; transform: translateZ(-40px); pointer-events: none; }
+
+/* Pages behind the doors */
+.inside { position: absolute; inset: 0; overflow: hidden; background: var(--cream); box-shadow: inset 0 0 40px rgba(75, 26, 32, .25); }
+.inside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.inside .p3 { position: absolute; inset: 0; opacity: var(--q, 0); transform: scale(calc(1.04 - var(--q, 0) * .04)); }
+
+/* The two doors */
+.door { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; transition: transform 1.8s cubic-bezier(.65, 0, .25, 1); }
+.door.l { left: 0; width: calc(var(--split) * 100%); transform-origin: left center; transform: translateZ(2px); }
+.door.r { right: 0; width: calc((1 - var(--split)) * 100%); transform-origin: right center; transform: translateZ(2px); transition-delay: .12s; }
+.dd.open .door.l { transform: translateZ(2px) rotateY(calc(var(--open) * -1)); }
+.dd.open .door.r { transform: translateZ(2px) rotateY(var(--open)); }
+.door .f, .door .b { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.door .f img { position: absolute; top: 0; height: 100%; max-width: none; user-select: none; -webkit-user-drag: none; }
+.door.l .f img { left: 0; width: calc(100% / var(--split)); }
+.door.r .f img { right: 0; width: calc(100% / (1 - var(--split))); }
+/* Light edge along the seam, and a gold shine that passes over the closed cover */
+.door .f::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; }
+.door.l .f::after { right: 0; background: linear-gradient(90deg, transparent, rgba(60, 20, 20, .35)); }
+.door.r .f::after { left: 0; background: linear-gradient(270deg, transparent, rgba(60, 20, 20, .35)); }
+.door .f::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 42%, rgba(255, 244, 205, .5) 50%, transparent 58%); background-size: 280% 100%; background-position: 140% 0; animation: doorshine 5.5s ease-in-out 1s infinite; pointer-events: none; }
+.dd.open .door .f::before { animation: none; opacity: 0; }
+@keyframes doorshine { 0%, 55% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
+/* Inner face of each door: plain parchment with a gold frame */
+.door .b { transform: rotateY(180deg); background: radial-gradient(120% 90% at 50% 0%, #FFF8E6, var(--cream) 55%, var(--cream2)); box-shadow: inset 0 0 30px rgba(138, 90, 18, .3); }
+.door .b::before { content: ""; position: absolute; inset: 5%; border: 1px solid var(--gold); }
+.door .b::after { content: ""; position: absolute; inset: 7.5%; border: 1px solid rgba(217, 164, 65, .45); }
+
+/* Scroll-driven version: --p opens the doors, --q turns to the last page */
+.dd.scrub, .dd.scrub .door, .dd.scrub::before { transition: none; }
+.dd.scrub::before { opacity: var(--p, 0); }
+.dd.scrub .door.l { transform: translateZ(2px) rotateY(calc(var(--p, 0) * var(--open) * -1)); }
+.dd.scrub .door.r { transform: translateZ(2px) rotateY(calc(var(--p, 0) * var(--open))); }
+.dd.scrub .door .f::before { animation: none; opacity: 0; }
+
+.doorhint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold2); opacity: .85; pointer-events: none; }

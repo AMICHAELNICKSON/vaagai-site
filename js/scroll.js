@@ -14,7 +14,8 @@ function initScrollEffects() {
     const r = section.getBoundingClientRect();
     const p = clamp01(-r.top / Math.max(1, r.height - innerHeight)); // 0 to 1 across the tall section
     stick.style.setProperty("--p", p.toFixed(4));
-    book.style.setProperty("--p", clamp01((p - 0.06) / 0.4).toFixed(4)); // book opens during the first part
+    book.style.setProperty("--p", clamp01((p - 0.06) / 0.4).toFixed(4)); // doors open during the first part
+    book.style.setProperty("--q", clamp01((p - 0.62) / 0.22).toFixed(4)); // then the last page fades in
     const active = Math.min(3, Math.floor(p * 4));
     steps.forEach((s, i) => s.classList.toggle("on", i <= active));
     ticking = false;

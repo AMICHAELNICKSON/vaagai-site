@@ -9,18 +9,21 @@ export function initHero() {
     .replace(/class="a"/g, 'fill="#F4CF73"')
     .replace(/class="c"/g, 'fill="#4B1A20"');
 
-  // The invitation opens once the curtain has lifted. Click it to close or open again.
-  const book = $("hbook");
-  setTimeout(() => book.classList.add("open"), reduceMotion ? 0 : 3300);
-  book.addEventListener("click", () => {
-    book.classList.toggle("open");
-    if (book.classList.contains("open")) {
-      const r = book.getBoundingClientRect();
+  // The doors open once the curtain has lifted. Click, tap or press Enter to close or open again.
+  const card = $("hbook");
+  const setOpen = (open) => { card.classList.toggle("open", open); card.setAttribute("aria-expanded", String(open)); };
+  setTimeout(() => setOpen(true), reduceMotion ? 0 : 3300);
+  const toggle = () => {
+    setOpen(!card.classList.contains("open"));
+    if (card.classList.contains("open")) {
+      const r = card.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + r.height / 2, 30);
     }
-  });
+  };
+  card.addEventListener("click", toggle);
+  card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
 
-  // Tilt the book with the pointer.
+  // Tilt the invitation with the pointer.
   if (reduceMotion) return;
   const stage = $("stage1"), tilt = $("tilt1");
   stage.addEventListener("pointermove", (e) => {

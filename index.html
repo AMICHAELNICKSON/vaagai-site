@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vaagai The Art Studio</title>
-  <meta name="description" content="Website for Vaagai The Art Studio, an invitation design studio. Maroon, cream and gold look with a curtain-opening intro, a 3D invitation that opens, a collection of sample wedding, engagement, valaikappu, housewarming and birthday invitations with quick view, a scroll-driven unfolding invitation, and an order builder that sends a ready message to WhatsApp or Instagram.">
+  <meta name="description" content="Vaagai The Art Studio designs wedding, engagement, birthday and housewarming invitations, customised stationery, branding and event signage. See sample designs, watch an invitation open like a double door, and send your order on WhatsApp or Instagram.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Tiro+Tamil&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -13,11 +13,12 @@
   <link rel="stylesheet" href="css/preloader.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/doors.css">
   <link rel="stylesheet" href="css/invitation-card.css">
   <link rel="stylesheet" href="css/marquee.css">
   <link rel="stylesheet" href="css/collection.css">
   <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/unfold.css">
   <link rel="stylesheet" href="css/order.css">
   <link rel="stylesheet" href="css/footer.css">
@@ -31,7 +32,7 @@
 <header>
   <div class="wrap bar">
     <a href="#top" aria-label="Vaagai The Art Studio, home"><div class="logo"></div></a>
-    <nav aria-label="Sections"><a href="#collection">Collection</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
+    <nav aria-label="Sections"><a href="#collection">Collection</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
     <a class="btn sm" href="#order">Place an order</a>
   </div>
 </header>
@@ -53,7 +54,7 @@
         </div>
         <div class="occ"><span>Wedding</span><span>Engagement</span><span>Valaikappu</span><span>Housewarming</span><span>Birthday</span></div>
       </div>
-      <div class="bookwrap" id="stage1"><div class="tilt" id="tilt1" style="position:absolute;inset:0"><div class="book" id="hbook"></div></div></div>
+      <div class="doorwrap" id="stage1"><div class="tilt" id="tilt1" style="position:absolute;inset:0"><div class="dd" id="hbook" role="button" tabindex="0" aria-expanded="false" aria-label="Invitation. Press to open or close the doors."></div></div><p class="doorhint">A Vaagai invitation · tap to open</p></div>
     </div>
   </div>
   <div class="saree" aria-hidden="true"></div>
@@ -75,6 +76,41 @@
   </section>
 
 
+  <section class="services" id="services">
+    <div class="wrap">
+      <p class="eyebrow rv">Our services</p>
+      <h2 class="h2 rv">Invitations first, <span class="gold">and everything around them.</span></h2>
+      <p class="sub rv">From the card in your hand to the board at the gate, we design the pieces that make your celebration feel like one story.</p>
+      <div class="svc-grid">
+        <article class="svc rv" data-service="Invitation Design">
+          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="27" rx="3"/><path d="M6 14l18 14 18-14"/><path d="M24 4v5M20 6.5l4-3 4 3"/></svg><span class="no" aria-hidden="true">01</span></div>
+          <h3>Invitation Design</h3>
+          <ul><li>Wedding &amp; Engagement</li><li>Birthday &amp; Housewarming</li><li>Digital Invitations</li></ul>
+          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc rv" data-service="Customised Stationery">
+          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h18a2 2 0 0 1 2 2v31a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="24" cy="13" r="2.2"/><path d="M18 24h12M18 30h12M20 36h8"/><path d="M24 4v6"/></svg><span class="no" aria-hidden="true">02</span></div>
+          <h3>Customised Stationery</h3>
+          <ul><li>Save-the-Date Cards</li><li>Menu &amp; Thank-you Cards</li><li>Gift Tags &amp; Packaging</li><li>Personalised Stickers</li></ul>
+          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc rv" data-service="Branding &amp; Identity">
+          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l10 17-10 23-10-23z"/><path d="M24 4v17"/><circle cx="24" cy="25" r="2.4"/><path d="M14 21h20"/></svg><span class="no" aria-hidden="true">03</span></div>
+          <h3>Branding &amp; Identity</h3>
+          <ul><li>Logo Design</li><li>Brand Identity</li><li>Business Cards</li><li>Logo Stickers</li><li>Packaging Design</li></ul>
+          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc rv" data-service="Event Décor &amp; Signage">
+          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44V20a14 14 0 0 1 28 0v24"/><path d="M16 44V22a8 8 0 0 1 16 0v22"/><path d="M20 28h8M20 33h8M10 44h28"/></svg><span class="no" aria-hidden="true">04</span></div>
+          <h3>Event Décor &amp; Signage</h3>
+          <ul><li>Welcome Boards</li><li>Event Signage</li><li>Celebration Graphics</li></ul>
+          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+      <p class="svc-note rv">Tell us what you need, and we will take it from there.</p>
+    </div>
+  </section>
+
   <section class="unfold" id="how">
     <div class="stick" id="stick">
       <div class="wrap" style="width:100%">
@@ -88,7 +124,7 @@
         </div>
         <div class="bar2"><i></i></div>
       </div>
-      <div class="bookwrap" id="stage2"><div class="book scrub" id="ubook"></div></div>
+      <div class="doorwrap" id="stage2"><div class="dd scrub" id="ubook" data-decorative="true" aria-hidden="true"></div></div>
     </div>
   </section>
   <div class="saree" aria-hidden="true"></div>

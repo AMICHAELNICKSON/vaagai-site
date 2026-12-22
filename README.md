@@ -20,7 +20,8 @@ or open the folder in VS Code and use the Live Server extension.
 vaagai-site/
 ├── index.html              Page structure and text
 ├── assets/
-│   └── logo-mask.png       Logo as a mask, so it can be coloured with CSS
+│   ├── logo-mask.png       Logo as a mask, so it can be coloured with CSS
+│   └── invitation/         Her invitation pages: cover.jpg, inside.jpg, blessing.jpg
 ├── css/                    One file per part of the page
 │   ├── tokens.css          Colours and fonts (start here to restyle)
 │   ├── base.css            Reset, typography, shared section spacing
@@ -29,11 +30,12 @@ vaagai-site/
 │   ├── preloader.css       Curtain intro
 │   ├── header.css          Top bar and navigation
 │   ├── hero.css            First screen
-│   ├── book.css            The opening 3D invitation
+│   ├── doors.css           The double-door invitation
 │   ├── invitation-card.css Sample invitation cards
 │   ├── marquee.css         Scrolling occasion strip
 │   ├── collection.css      Filters and grid of designs
 │   ├── modal.css           Quick view popup
+│   ├── services.css        Our services cards
 │   ├── unfold.css          Scroll-driven "how it works" section
 │   ├── order.css           Order form and phone preview
 │   ├── footer.css          Closing section, footer, floating buttons
@@ -42,9 +44,11 @@ vaagai-site/
     ├── main.js             Starts every module in order
     ├── config.js           WhatsApp number and Instagram username  <-- edit this
     ├── data/catalog.js     The sample designs                      <-- edit this
+    ├── data/featured.js    The double-door invitation images       <-- edit this
     ├── motifs.js           SVG drawings used on cards
     ├── card.js             Builds one invitation card
-    ├── book.js             Builds the opening invitation
+    ├── doors.js            Builds the double-door invitation
+    ├── services.js         Service cards: WhatsApp links and glow
     ├── marquee.js          Scrolling strip
     ├── hero.js             Hero behaviour
     ├── effects.js          Petal bursts, sparkle trail, gold dust
@@ -69,6 +73,13 @@ instagram: "vaagai_art_studio" // username without @
 Copy one entry in the `CAT` list and change its fields. The comment at the top of
 the file explains each field. To use a real photo instead of a drawn card, add an
 `image` field and render it in `js/card.js`.
+
+**Change the double-door invitation** (`assets/invitation/` and `js/data/featured.js`)
+Replace `cover.jpg`, `inside.jpg` and `blessing.jpg` with another invitation (A4 portrait, about 800px wide).
+If the cover does not split exactly in the middle, change `split` in `featured.js`.
+
+**Change the services** (`index.html`, the `<section class="services">` block)
+Each card is one `<article class="svc">`. Edit the `<li>` items, or copy a whole card to add one.
 
 **Change colours or fonts** (`css/tokens.css`, and the Google Fonts link in `index.html`)
 
