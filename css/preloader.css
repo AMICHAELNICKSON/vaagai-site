@@ -1,0 +1,12 @@
+/* Curtain intro (pure CSS, hides itself) */
+.pre { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: grid; place-items: center; animation: gone 0s 3.4s forwards; }
+@keyframes gone { to { visibility: hidden; } }
+.pre .l, .pre .r { position: absolute; top: 0; bottom: 0; width: 50%; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .0) 0 38px, rgba(0, 0, 0, .18) 38px 40px), linear-gradient(180deg, #5A1F28, #3A1218); box-shadow: 0 0 60px #000; animation: open 1.5s cubic-bezier(.7, 0, .2, 1) 2s forwards; }
+.pre .l { left: 0; border-right: 3px solid var(--gold); } .pre .r { right: 0; border-left: 3px solid var(--gold); }
+.pre .l { --to: -101%; } .pre .r { --to: 101%; }
+@keyframes open { to { transform: translateX(var(--to)); } }
+.pre .mid { position: relative; z-index: 2; width: min(70vw, 420px); display: grid; gap: 14px; justify-items: center; animation: midin 2s ease both; }
+@keyframes midin { 0% { opacity: 0; transform: scale(.9); filter: blur(8px); } 35%, 78% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: scale(1.08); } }
+.pre .mid .logo { width: 100%; }
+.pre .flame { width: 16px; height: 26px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 50% 70%, #FFF6D8, #F2A900 60%, #E4572E); box-shadow: 0 0 24px 8px rgba(244, 207, 115, .7); animation: flick .18s ease-in-out infinite alternate; }
+@keyframes flick { to { transform: scale(.92, 1.08) skewX(3deg); } }

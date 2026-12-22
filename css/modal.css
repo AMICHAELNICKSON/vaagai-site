@@ -1,0 +1,12 @@
+/* Quick view */
+.modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 5, 9, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow: auto; }
+.modal.on { display: flex; }
+.mbox { position: relative; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 44px; align-items: center; max-width: 920px; width: 100%; margin: auto; }
+.mbox .big { perspective: 1200px; }
+.mbox h3 { font-family: var(--f-d); font-size: clamp(36px, 5vw, 56px); font-weight: 600; line-height: 1; margin-block: 12px; }
+.mbox .ta { font-family: var(--f-ta); font-size: 26px; color: var(--gold2); }
+.mbox p { color: var(--muted); max-width: 40ch; }
+.mbox .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.x { position: absolute; right: -6px; top: -14px; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(0, 0, 0, .4); cursor: pointer; font-size: 22px; line-height: 1; z-index: 3; transition: transform .3s, border-color .3s; }
+.x:hover { transform: rotate(90deg); border-color: var(--gold); }
+@media (max-width: 760px) { .mbox { grid-template-columns: 1fr; gap: 26px; } .mbox .big { max-width: 320px; margin-inline: auto; } }

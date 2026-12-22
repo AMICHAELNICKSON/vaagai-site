@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vaagai The Art Studio</title>
+  <meta name="description" content="Website for Vaagai The Art Studio, an invitation design studio. Maroon, cream and gold look with a curtain-opening intro, a 3D invitation that opens, a collection of sample wedding, engagement, valaikappu, housewarming and birthday invitations with quick view, a scroll-driven unfolding invitation, and an order builder that sends a ready message to WhatsApp or Instagram.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Tiro+Tamil&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/preloader.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/invitation-card.css">
+  <link rel="stylesheet" href="css/marquee.css">
+  <link rel="stylesheet" href="css/collection.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/unfold.css">
+  <link rel="stylesheet" href="css/order.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="pre" aria-hidden="true"><div class="l"></div><div class="r"></div><div class="mid"><div class="flame"></div><div class="logo"></div></div></div>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" aria-label="Vaagai The Art Studio, home"><div class="logo"></div></a>
+    <nav aria-label="Sections"><a href="#collection">Collection</a><a href="#how">How it works</a><a href="#order">Order</a></nav>
+    <a class="btn sm" href="#order">Place an order</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="gopura-bg" id="gopbg" aria-hidden="true"></div>
+    <svg class="lamp" viewBox="0 0 74 190" aria-hidden="true"><line x1="37" y1="0" x2="37" y2="64" stroke="#D9A441" stroke-width="2"/><g fill="none" stroke="#D9A441" stroke-width="2"><circle cx="37" cy="70" r="6"/><circle cx="37" cy="82" r="6"/></g><path d="M8 100Q37 84 66 100L58 128Q37 140 16 128Z" fill="#D9A441"/><path d="M8 100Q37 84 66 100" fill="none" stroke="#F4CF73" stroke-width="2"/><ellipse cx="37" cy="100" rx="29" ry="6" fill="#8A5A12"/><g class="lf"><path d="M37 66C28 82 28 92 37 98C46 92 46 82 37 66Z" fill="#F2A900"/><path d="M37 78C33 86 33 92 37 96C41 92 41 86 37 78Z" fill="#FFF6D8"/></g><path d="M20 128L26 150H48L54 128Z" fill="#B88A2E"/><path d="M22 150H52L56 168Q37 178 18 168Z" fill="#D9A441"/><circle cx="37" cy="182" r="6" fill="#F4CF73"/></svg>
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Vaagai · The Art Studio</p>
+        <h1 aria-label="ஒரு அழகிய அத்தியாயம்"><span class="gold w" style="--i:0">ஒரு</span> <span class="gold w" style="--i:1">அழகிய</span> <span class="gold w" style="--i:2">அத்தியாயம்</span></h1>
+        <p class="chapter">A beautiful chapter</p>
+        <p class="story">Every beautiful story begins somewhere. Let it be with us.</p>
+        <div class="cta-row">
+          <a class="btn" data-magnet href="#collection">Explore the collection</a>
+          <a class="btn line" data-magnet href="#order">Order your invitation</a>
+        </div>
+        <div class="occ"><span>Wedding</span><span>Engagement</span><span>Valaikappu</span><span>Housewarming</span><span>Birthday</span></div>
+      </div>
+      <div class="bookwrap" id="stage1"><div class="tilt" id="tilt1" style="position:absolute;inset:0"><div class="book" id="hbook"></div></div></div>
+    </div>
+  </div>
+  <div class="saree" aria-hidden="true"></div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section class="collection" id="collection">
+    <div class="wrap">
+      <p class="eyebrow rv">The collection</p>
+      <h2 class="h2 rv">Sample designs, <span class="gold">made for your story.</span></h2>
+      <p class="sub rv">Tap any design to see it up close. Every card is made with your names, your date and your family's words. Samples shown use made-up names.</p>
+      <div class="filters rv">
+        <div class="fgroup"><b>Occasion</b><span class="fgroup" id="fOcc"></span></div>
+        <div class="fgroup"><b>Format</b><span class="fgroup" id="fFmt"></span></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note" id="count" aria-live="polite"></p>
+    </div>
+  </section>
+
+
+  <section class="unfold" id="how">
+    <div class="stick" id="stick">
+      <div class="wrap" style="width:100%">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Your story, <span class="gold">unfolded.</span></h2>
+        <div class="steps" id="steps">
+          <div class="stp"><i>1</i><div><b>Pick a design</b><span>Choose from the collection or tell us what you imagine.</span></div></div>
+          <div class="stp"><i>2</i><div><b>Share your story</b><span>Names, date, venue and the words your family wants to say.</span></div></div>
+          <div class="stp"><i>3</i><div><b>We craft it</b><span>You see a preview first and ask for changes until it feels right.</span></div></div>
+          <div class="stp"><i>4</i><div><b>It reaches your people</b><span>Printed cards, a video, or a link for WhatsApp.</span></div></div>
+        </div>
+        <div class="bar2"><i></i></div>
+      </div>
+      <div class="bookwrap" id="stage2"><div class="book scrub" id="ubook"></div></div>
+    </div>
+  </section>
+  <div class="saree" aria-hidden="true"></div>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <p class="eyebrow rv">Place an order</p>
+      <h2 class="h2 rv">Tell us your story. <span class="gold">We reply on WhatsApp.</span></h2>
+      <p class="sub rv">Fill in what you know. A ready message appears on the phone. Send it on WhatsApp, or copy it for an Instagram message.</p>
+      <div class="ordgrid">
+        <div class="panel rv">
+          <div><span class="lbl">1. Occasion</span><div class="chips" id="oOcc"></div></div>
+          <div><span class="lbl">2. Format</span><div class="chips" id="oFmt"></div></div>
+          <div>
+            <span class="lbl">3. Your details</span>
+            <div class="form">
+              <div class="field wide"><label for="o-design">Design</label><select id="o-design"></select></div>
+              <div class="field"><label for="o-name">Your name</label><input id="o-name" type="text" autocomplete="off" maxlength="40" placeholder="Priya"></div>
+              <div class="field"><label for="o-lang">Language</label><select id="o-lang"><option>Tamil</option><option>English</option><option>Tamil and English</option></select></div>
+              <div class="field"><label for="o-names">Names on the card</label><input id="o-names" type="text" autocomplete="off" maxlength="60" placeholder="Karthik &amp; Meena"></div>
+              <div class="field"><label for="o-date">Event date</label><input id="o-date" type="date"></div>
+              <div class="field wide"><label for="o-venue">Venue</label><input id="o-venue" type="text" autocomplete="off" maxlength="80" placeholder="Hall or address"></div>
+              <div class="field wide"><label for="o-note">Anything else</label><textarea id="o-note" maxlength="240" placeholder="Number of cards, colours you like, deadline"></textarea></div>
+            </div>
+          </div>
+        </div>
+        <div class="rv ordcol">
+          <div class="phone"><div class="chat">
+            <div class="hd"><div class="av"><div class="logo"></div></div><div><b>Vaagai The Art Studio</b><small>online</small></div></div>
+            <div class="body"><div class="typing" id="typing"><i></i><i></i><i></i></div><div class="bub" id="bub"></div></div>
+          </div></div>
+          <div class="send">
+            <div class="row"><a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg data-ic="wa" viewBox="0 0 24 24"></svg>Send on WhatsApp</a><a class="btn ig" id="sendIg" href="#" target="_blank" rel="noopener"><svg data-ic="ig" viewBox="0 0 24 24"></svg>Copy and open Instagram</a></div>
+            <p id="sendNote" aria-live="polite">Nothing is sent until you press send inside WhatsApp or Instagram.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finish">
+    <div class="wrap">
+      <div class="big-ta gold">அன்புடன் அழைக்கிறோம்</div>
+      <div class="logo"></div>
+      <p>An invitation is the first page of the celebration.</p>
+      <div class="links"><a class="btn wa" data-wa href="#" target="_blank" rel="noopener"><svg data-ic="wa" viewBox="0 0 24 24"></svg>WhatsApp</a><a class="btn ig" data-ig href="#" target="_blank" rel="noopener"><svg data-ic="ig" viewBox="0 0 24 24"></svg>Instagram</a></div>
+    </div>
+  </section>
+</main>
+<footer>© Vaagai The Art Studio · Website preview with sample designs</footer>
+
+<div class="fab"><a class="w" data-wa href="#" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><svg data-ic="wa" viewBox="0 0 24 24"></svg></a><a class="i" data-ig href="#" target="_blank" rel="noopener" aria-label="Message on Instagram"><svg data-ic="ig" viewBox="0 0 24 24"></svg></a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Design preview">
+  <div class="mbox">
+    <button class="x" id="mx" type="button" aria-label="Close">×</button>
+    <div class="big" id="mbig"></div>
+    <div><p class="ta" id="mta"></p><h3 id="mname"></h3><p id="mdesc"></p><div class="row"><button class="btn" id="mord" type="button">Order this design</button><button class="btn line" id="mnext" type="button">Next design</button></div></div>
+  </div>
+</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

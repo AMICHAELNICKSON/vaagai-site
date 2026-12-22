@@ -1,0 +1,18 @@
+.gold { background: linear-gradient(100deg, var(--gold) 10%, var(--gold2) 40%, #FFF6D8 50%, var(--gold2) 60%, var(--gold) 90%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s linear infinite; }
+@keyframes sheen { to { background-position: -250% 0; } }
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; font-weight: 500; color: var(--gold2); }
+.eyebrow::before, .eyebrow::after { content: ""; width: 34px; height: 1px; background: var(--gold); }
+.logo { display: block; aspect-ratio: 700 / 341; background: linear-gradient(100deg, var(--gold) 0%, var(--gold2) 42%, #FFF6D8 50%, var(--gold2) 58%, var(--gold) 100%); background-size: 260% 100%; -webkit-mask: url("../assets/logo-mask.png") center / contain no-repeat; mask: url("../assets/logo-mask.png") center / contain no-repeat; animation: sheen 6s linear infinite; }
+.logo.maroon { background: var(--maroon); animation: none; }
+.progress { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 70; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--turm), var(--green)); transform-origin: left; transform: scaleX(0); }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 85; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--ink); z-index: 60; }
+
+
+/* Saree border divider */
+.saree { height: 22px; position: relative; background:
+  linear-gradient(var(--gold), var(--gold)) 0 3px / 100% 2px no-repeat,
+  linear-gradient(var(--gold), var(--gold)) 0 17px / 100% 2px no-repeat,
+  repeating-linear-gradient(90deg, #D81B60 0 46px, #F2A900 46px 84px, #1E7B4A 84px 128px, #B3122E 128px 150px, #F2A900 150px 170px); background-color: #D81B60; }
+.saree::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .45) 50%, transparent 60%); background-size: 300% 100%; animation: sheen 5s linear infinite; }

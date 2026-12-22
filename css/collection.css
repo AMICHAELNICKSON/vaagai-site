@@ -1,0 +1,21 @@
+/* Collection */
+.collection { background: radial-gradient(900px 500px at 100% 0%, rgba(106, 36, 48, .6), transparent 70%), var(--ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.chip { border: 1.5px solid var(--line); background: rgba(255, 255, 255, .03); border-radius: 999px; padding: 9px 20px; cursor: pointer; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; transition: all .25s; min-height: 42px; }
+.chip:hover { border-color: var(--gold); transform: translateY(-2px); }
+.chip[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
+.chip.fm { text-transform: none; letter-spacing: .02em; }
+.fgroup { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fgroup + .fgroup { margin-top: 10px; }
+.fgroup b { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 500; width: 104px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 34px 26px; margin-top: 44px; }
+.item { cursor: pointer; display: grid; gap: 14px; background: none; border: 0; padding: 0; text-align: left; min-width: 0; animation: pop .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k, 0) * 60ms); }
+.item[hidden] { display: none; }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.94); } }
+.item .tl { transform-style: preserve-3d; transition: transform .25s ease-out; }
+.item .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.item .cap b { font-family: var(--f-d); font-size: 24px; font-weight: 600; line-height: 1.1; }
+.item .cap span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.item .cta { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s, letter-spacing .3s; }
+.item:hover .cta { color: var(--gold2); letter-spacing: .22em; }
+.note { margin-top: 36px; font-size: 14px; color: var(--muted); }

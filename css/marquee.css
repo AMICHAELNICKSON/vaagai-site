@@ -1,0 +1,8 @@
+/* Marquee */
+.marquee { background: var(--cream); color: var(--maroon); overflow: hidden; padding-block: 18px; border-block: 3px solid var(--gold); }
+.track { display: flex; width: max-content; animation: slide 46s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.track span { display: flex; align-items: baseline; gap: 16px; padding-inline: 17px; white-space: nowrap; font-family: var(--f-d); font-style: italic; font-weight: 600; font-size: clamp(32px, 5vw, 60px); line-height: 1.25; }
+.track span em { font-family: var(--f-ta); font-style: normal; font-size: .36em; color: #8A5A12; }
+.track span::after { content: ""; align-self: center; margin-left: 18px; width: 12px; height: 12px; rotate: 45deg; background: var(--gold); }
+@keyframes slide { to { transform: translateX(-50%); } }

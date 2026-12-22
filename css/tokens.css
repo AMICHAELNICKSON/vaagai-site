@@ -1,0 +1,12 @@
+/* Concept: a temple evening. Deep maroon from the Vaagai logo, cream parchment, gold zari, saree-stripe accents.
+   Layout: curtain intro, hero with an invitation that opens, collection, scroll-unfolded invitation, order builder. */
+:root {
+  --ink: #240A10; --maroon: #4B1A20; --wine: #6A2430; --cream: #F5E9D0; --cream2: #EBDAB8;
+  --gold: #D9A441; --gold2: #F4CF73; --pink: #D81B60; --turm: #F2A900; --green: #1E7B4A;
+  --fg: #F7EEDB; --muted: #CDB9A6; --line: rgba(244, 207, 115, .28);
+  --f-d: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --f-ta: "Tiro Tamil", "Noto Sans Tamil", "Latha", serif;
+  --f-b: "Jost", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-tb: "Noto Sans Tamil", "Latha", system-ui, sans-serif;
+  color-scheme: dark;
+}

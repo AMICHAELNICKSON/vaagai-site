@@ -1,0 +1,9 @@
+/* Header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(36, 10, 16, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; }
+.bar .logo { width: 104px; }
+nav { display: flex; gap: 30px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+nav a { color: var(--muted); text-decoration: none; position: relative; padding-block: 6px; transition: color .2s; }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold2); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+nav a:hover { color: var(--gold2); } nav a:hover::after { transform: scaleX(1); }
+@media (max-width: 780px) { nav { display: none; } }

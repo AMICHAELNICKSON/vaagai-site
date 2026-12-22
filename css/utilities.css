@@ -1,0 +1,14 @@
+/* Reveal on scroll: CSS timeline where supported, class fallback from script otherwise */
+@supports (animation-timeline: view()) {
+  .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  @keyframes rv { from { opacity: 0; transform: translateY(50px) scale(.97); } to { opacity: 1; transform: none; } }
+}
+.io .rv:not(.in) { opacity: 0; transform: translateY(40px); }
+.io .rv { transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.words span { opacity: .22; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .pre { display: none; } .track { animation: none; }
+  .hero h1 .w, .chapter, .story, .cta-row, .occ { opacity: 1; transform: none; }
+}

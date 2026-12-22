@@ -1,0 +1,15 @@
+/* Unfold */
+.unfold { padding: 0; height: 360vh; background: radial-gradient(800px 600px at 70% 50%, #5A1B26, transparent 70%), var(--maroon); }
+.stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: .9fr 1.1fr; gap: 30px; align-items: center; overflow: hidden; }
+.stick > * { min-width: 0; }
+.steps { display: grid; gap: 22px; margin-top: 32px; }
+.stp { display: grid; grid-template-columns: 54px 1fr; gap: 18px; opacity: .3; transition: opacity .5s, transform .5s; transform: translateX(-8px); }
+.stp.on { opacity: 1; transform: none; }
+.stp i { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; font-family: var(--f-d); font-style: normal; font-size: 26px; color: var(--gold2); transition: background .4s, color .4s; }
+.stp.on i { background: var(--gold); color: var(--ink); }
+.stp b { font-family: var(--f-d); font-size: 28px; font-weight: 600; display: block; line-height: 1.1; }
+.stp span { color: var(--muted); font-size: 15px; }
+.bar2 { height: 3px; background: rgba(255, 255, 255, .1); margin-top: 30px; border-radius: 3px; overflow: hidden; max-width: 360px; }
+.bar2 i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.unfold .bookwrap { --bw: clamp(140px, 25vw, 290px); }
+@media (max-width: 860px) { .stick { grid-template-columns: 1fr; align-content: center; gap: 0; } .stick .bookwrap { order: -1; --bw: clamp(130px, 38vw, 220px); height: calc(var(--bw) * 1.4 + 20px); } .steps { margin-top: 18px; gap: 12px; } .stp b { font-size: 22px; } .stp span { display: none; } .bar2 { display: none; } .unfold .h2 { font-size: 34px; } }
