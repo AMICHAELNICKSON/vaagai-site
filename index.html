@@ -54,7 +54,7 @@
         </div>
         <div class="occ"><span>Wedding</span><span>Engagement</span><span>Valaikappu</span><span>Housewarming</span><span>Birthday</span></div>
       </div>
-      <div class="doorwrap" id="stage1"><div class="tilt" id="tilt1" style="position:absolute;inset:0"><div class="dd" id="hbook" role="button" tabindex="0" aria-expanded="false" aria-label="Invitation. Press to open or close the doors."></div></div><p class="doorhint">A Vaagai invitation · tap to open</p></div>
+      <div class="doorwrap" id="stage1"><div class="tilt" id="tilt1" style="position:absolute;inset:0"><div class="dd" id="hbook" role="button" tabindex="0" aria-expanded="false" aria-label="Invitation. Press to open or close the doors."></div></div><p class="doorhint" id="doorhint">A Vaagai invitation</p></div>
     </div>
   </div>
   <div class="saree" aria-hidden="true"></div>
@@ -79,35 +79,10 @@
   <section class="services" id="services">
     <div class="wrap">
       <p class="eyebrow rv">Our services</p>
-      <h2 class="h2 rv">Invitations first, <span class="gold">and everything around them.</span></h2>
-      <p class="sub rv">From the card in your hand to the board at the gate, we design the pieces that make your celebration feel like one story.</p>
-      <div class="svc-grid">
-        <article class="svc rv" data-service="Invitation Design">
-          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="27" rx="3"/><path d="M6 14l18 14 18-14"/><path d="M24 4v5M20 6.5l4-3 4 3"/></svg><span class="no" aria-hidden="true">01</span></div>
-          <h3>Invitation Design</h3>
-          <ul><li>Wedding &amp; Engagement</li><li>Birthday &amp; Housewarming</li><li>Digital Invitations</li></ul>
-          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="svc rv" data-service="Customised Stationery">
-          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h18a2 2 0 0 1 2 2v31a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="24" cy="13" r="2.2"/><path d="M18 24h12M18 30h12M20 36h8"/><path d="M24 4v6"/></svg><span class="no" aria-hidden="true">02</span></div>
-          <h3>Customised Stationery</h3>
-          <ul><li>Save-the-Date Cards</li><li>Menu &amp; Thank-you Cards</li><li>Gift Tags &amp; Packaging</li><li>Personalised Stickers</li></ul>
-          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="svc rv" data-service="Branding &amp; Identity">
-          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l10 17-10 23-10-23z"/><path d="M24 4v17"/><circle cx="24" cy="25" r="2.4"/><path d="M14 21h20"/></svg><span class="no" aria-hidden="true">03</span></div>
-          <h3>Branding &amp; Identity</h3>
-          <ul><li>Logo Design</li><li>Brand Identity</li><li>Business Cards</li><li>Logo Stickers</li><li>Packaging Design</li></ul>
-          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="svc rv" data-service="Event Décor &amp; Signage">
-          <div class="top"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44V20a14 14 0 0 1 28 0v24"/><path d="M16 44V22a8 8 0 0 1 16 0v22"/><path d="M20 28h8M20 33h8M10 44h28"/></svg><span class="no" aria-hidden="true">04</span></div>
-          <h3>Event Décor &amp; Signage</h3>
-          <ul><li>Welcome Boards</li><li>Event Signage</li><li>Celebration Graphics</li></ul>
-          <a class="more" data-svc href="#" target="_blank" rel="noopener">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        </article>
-      </div>
-      <p class="svc-note rv">Tell us what you need, and we will take it from there.</p>
+      <h2 class="h2 rv">Everything for your celebration, <span class="gold">designed in one place.</span></h2>
+      <p class="sub rv">Invitations, stationery, branding and event signage. Each one gets the same care, from the first sketch to the final print.</p>
+      <div class="svc-grid" id="svcGrid"></div>
+      <p class="svc-note rv">Not sure which one you need? Tell us your idea and we will suggest.</p>
     </div>
   </section>
 
@@ -132,22 +107,22 @@
   <section class="order" id="order">
     <div class="wrap">
       <p class="eyebrow rv">Place an order</p>
-      <h2 class="h2 rv">Tell us your story. <span class="gold">We reply on WhatsApp.</span></h2>
-      <p class="sub rv">Fill in what you know. A ready message appears on the phone. Send it on WhatsApp, or copy it for an Instagram message.</p>
+      <h2 class="h2 rv">Tell us what you need. <span class="gold">We reply on WhatsApp.</span></h2>
+      <p class="sub rv">Choose a service and add a few details. A ready message appears on the phone. Send it on WhatsApp, or copy it for an Instagram message.</p>
       <div class="ordgrid">
         <div class="panel rv">
-          <div><span class="lbl">1. Occasion</span><div class="chips" id="oOcc"></div></div>
-          <div><span class="lbl">2. Format</span><div class="chips" id="oFmt"></div></div>
-          <div>
-            <span class="lbl">3. Your details</span>
+          <div class="step"><span class="lbl"><i>1</i>What do you need?</span><div class="picks" id="oSvc"></div></div>
+          <div class="step">
+            <span class="lbl"><i>2</i><span id="oAsk">What is it for?</span></span>
+            <div class="chips" id="oType"></div>
+            <div class="field wide" id="designField"><label for="o-design">Design from the collection (optional)</label><select id="o-design"></select></div>
+          </div>
+          <div class="step">
+            <span class="lbl"><i>3</i>Your details</span>
             <div class="form">
-              <div class="field wide"><label for="o-design">Design</label><select id="o-design"></select></div>
               <div class="field"><label for="o-name">Your name</label><input id="o-name" type="text" autocomplete="off" maxlength="40" placeholder="Priya"></div>
-              <div class="field"><label for="o-lang">Language</label><select id="o-lang"><option>Tamil</option><option>English</option><option>Tamil and English</option></select></div>
-              <div class="field"><label for="o-names">Names on the card</label><input id="o-names" type="text" autocomplete="off" maxlength="60" placeholder="Karthik &amp; Meena"></div>
-              <div class="field"><label for="o-date">Event date</label><input id="o-date" type="date"></div>
-              <div class="field wide"><label for="o-venue">Venue</label><input id="o-venue" type="text" autocomplete="off" maxlength="80" placeholder="Hall or address"></div>
-              <div class="field wide"><label for="o-note">Anything else</label><textarea id="o-note" maxlength="240" placeholder="Number of cards, colours you like, deadline"></textarea></div>
+              <div class="field"><label for="o-date">Event date (optional)</label><input id="o-date" type="date"></div>
+              <div class="field wide"><label for="o-note">Tell us more</label><textarea id="o-note" maxlength="300"></textarea></div>
             </div>
           </div>
         </div>
@@ -157,7 +132,8 @@
             <div class="body"><div class="typing" id="typing"><i></i><i></i><i></i></div><div class="bub" id="bub"></div></div>
           </div></div>
           <div class="send">
-            <div class="row"><a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg data-ic="wa" viewBox="0 0 24 24"></svg>Send on WhatsApp</a><a class="btn ig" id="sendIg" href="#" target="_blank" rel="noopener"><svg data-ic="ig" viewBox="0 0 24 24"></svg>Copy and open Instagram</a></div>
+            <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener"><svg data-ic="wa" viewBox="0 0 24 24"></svg>Send on WhatsApp</a>
+            <a class="btn ig" id="sendIg" href="#" target="_blank" rel="noopener"><svg data-ic="ig" viewBox="0 0 24 24"></svg>Copy and open Instagram</a>
             <p id="sendNote" aria-live="polite">Nothing is sent until you press send inside WhatsApp or Instagram.</p>
           </div>
         </div>

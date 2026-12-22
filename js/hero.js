@@ -11,7 +11,12 @@ export function initHero() {
 
   // The doors open once the curtain has lifted. Click, tap or press Enter to close or open again.
   const card = $("hbook");
-  const setOpen = (open) => { card.classList.toggle("open", open); card.setAttribute("aria-expanded", String(open)); };
+  const hint = $("doorhint");
+  const setOpen = (open) => {
+    card.classList.toggle("open", open);
+    card.setAttribute("aria-expanded", String(open));
+    hint.textContent = "A Vaagai invitation · tap to " + (open ? "close" : "open");
+  };
   setTimeout(() => setOpen(true), reduceMotion ? 0 : 3300);
   const toggle = () => {
     setOpen(!card.classList.contains("open"));

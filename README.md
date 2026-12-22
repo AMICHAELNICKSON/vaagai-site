@@ -44,6 +44,7 @@ vaagai-site/
     ├── main.js             Starts every module in order
     ├── config.js           WhatsApp number and Instagram username  <-- edit this
     ├── data/catalog.js     The sample designs                      <-- edit this
+    ├── data/services.js    The four services                       <-- edit this
     ├── data/featured.js    The double-door invitation images       <-- edit this
     ├── motifs.js           SVG drawings used on cards
     ├── card.js             Builds one invitation card
@@ -78,8 +79,8 @@ the file explains each field. To use a real photo instead of a drawn card, add a
 Replace `cover.jpg`, `inside.jpg` and `blessing.jpg` with another invitation (A4 portrait, about 800px wide).
 If the cover does not split exactly in the middle, change `split` in `featured.js`.
 
-**Change the services** (`index.html`, the `<section class="services">` block)
-Each card is one `<article class="svc">`. Edit the `<li>` items, or copy a whole card to add one.
+**Change the services** (`js/data/services.js`)
+Each service has a name and a list of items. This one file feeds both the "Our services" cards and the order form.
 
 **Change colours or fonts** (`css/tokens.css`, and the Google Fonts link in `index.html`)
 
